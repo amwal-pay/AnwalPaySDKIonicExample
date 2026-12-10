@@ -1,0 +1,37 @@
+require_relative '../../node_modules/@capacitor/ios/scripts/pods_helpers'
+
+# Amwal iOS SDK subspec (read by CapacitorAmwalPay.podspec):
+#   Release (default) for devices, TestFlight and the App Store;
+#   Debug for the iOS Simulator:  AMWAL_SUBSPEC=Debug pod install
+
+platform :ios, '16.0'
+use_frameworks!
+
+# workaround to avoid Xcode caching of Pods that requires
+# Product -> Clean Build Folder after new Cordova plugins installed
+# Requires CocoaPods 1.6 or newer
+install! 'cocoapods', :disable_input_output_paths => true
+
+def capacitor_pods
+  pod 'Capacitor', :path => '../../node_modules/@capacitor/ios'
+  pod 'CapacitorAmwalPay', :path => '../../node_modules/capacitor-amwal-pay'
+end
+
+target 'App' do
+  capacitor_pods
+  # Add your Pods here
+end
+
+post_install do |installer|
+  assertDeploymentTarget(installer)
+
+  # The Amwal SDK pod wraps prebuilt Flutter frameworks: build it without library
+  # evolution (same setting as the React Native SDK README).
+  installer.pods_project.targets.each do |target|
+    next unless target.name == 'amwalsdk'
+
+    target.build_configurations.each do |config|
+      config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'NO'
+    end
+  end
+end

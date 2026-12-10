@@ -1,0 +1,359 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Amwal Pay Ionic Example</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding-bottom">
+  @if (!isNative) {
+    <ion-card class="notice" color="warning" data-testid="web-notice">
+      <ion-card-content>
+        <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+        <span>
+          The Amwal Pay checkout is native. Run this app on Android or iOS to pay; in a browser the
+          plugin rejects with <code>UNAVAILABLE</code>.
+        </span>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <ion-list lines="full">
+    <ion-list-header><ion-label>Payment</ion-label></ion-list-header>
+
+    <ion-item>
+      <ion-select
+        label="Environment"
+        interface="popover"
+        [value]="form().environment"
+        (ionChange)="set('environment', $event.detail.value)"
+      >
+        @for (option of environmentOptions; track option.value) {
+          <ion-select-option [value]="option.value">{{ option.label }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Merchant ID"
+        labelPlacement="stacked"
+        inputmode="numeric"
+        [value]="form().merchantId"
+        (ionInput)="setText('merchantId', $event.detail.value)"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Terminal ID"
+        labelPlacement="stacked"
+        inputmode="numeric"
+        [value]="form().terminalId"
+        (ionInput)="setText('terminalId', $event.detail.value)"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Amount"
+        labelPlacement="stacked"
+        inputmode="decimal"
+        [value]="form().amount"
+        (ionInput)="setText('amount', $event.detail.value)"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-select
+        label="Currency"
+        interface="popover"
+        [value]="form().currency"
+        (ionChange)="set('currency', $event.detail.value)"
+      >
+        @for (option of currencyOptions; track option.value) {
+          <ion-select-option [value]="option.value">{{ option.label }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-select
+        label="Transaction type"
+        interface="popover"
+        [value]="form().transactionType"
+        (ionChange)="set('transactionType', $event.detail.value)"
+      >
+        @for (option of transactionTypeOptions; track option.value) {
+          <ion-select-option [value]="option.value">{{ option.label }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-select
+        label="Language"
+        interface="popover"
+        [value]="form().locale"
+        (ionChange)="set('locale', $event.detail.value)"
+      >
+        @for (option of localeOptions; track option.value) {
+          <ion-select-option [value]="option.value">{{ option.label }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Customer ID (optional, saved cards)"
+        labelPlacement="stacked"
+        placeholder="Filled in by onCustomerId"
+        [value]="customerIds.customerId()"
+        (ionInput)="setCustomerId($event.detail.value)"
+      ></ion-input>
+      @if (customerIds.customerId()) {
+        <ion-button
+          slot="end"
+          fill="clear"
+          aria-label="Clear customer ID"
+          (click)="clearCustomerId()"
+        >
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      }
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Merchant reference (optional)"
+        labelPlacement="stacked"
+        [value]="form().merchantReference"
+        (ionInput)="setText('merchantReference', $event.detail.value)"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Split profile ID (optional, By Transaction)"
+        labelPlacement="stacked"
+        placeholder="GUID"
+        [value]="form().splitProfileId"
+        (ionInput)="setText('splitProfileId', $event.detail.value)"
+      ></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <ion-list lines="full">
+    <ion-list-header><ion-label>Checkout options (additionValues)</ion-label></ion-list-header>
+    <ion-item>
+      <ion-toggle
+        [checked]="form().useBottomSheetDesign"
+        (ionChange)="set('useBottomSheetDesign', $event.detail.checked)"
+        >Bottom-sheet design</ion-toggle
+      >
+    </ion-item>
+    <ion-item>
+      <ion-toggle
+        [checked]="form().ignoreReceipt"
+        (ionChange)="set('ignoreReceipt', $event.detail.checked)"
+        >Ignore receipt</ion-toggle
+      >
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Primary colour"
+        labelPlacement="stacked"
+        [value]="form().primaryColor"
+        (ionInput)="setText('primaryColor', $event.detail.value)"
+      ></ion-input>
+      <input
+        slot="end"
+        type="color"
+        aria-label="Pick primary colour"
+        [value]="form().primaryColor"
+        (input)="setText('primaryColor', $any($event.target).value)"
+      />
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Secondary colour"
+        labelPlacement="stacked"
+        [value]="form().secondaryColor"
+        (ionInput)="setText('secondaryColor', $event.detail.value)"
+      ></ion-input>
+      <input
+        slot="end"
+        type="color"
+        aria-label="Pick secondary colour"
+        [value]="form().secondaryColor"
+        (input)="setText('secondaryColor', $any($event.target).value)"
+      />
+    </ion-item>
+    @if (isIos) {
+      <ion-item>
+        <ion-input
+          label="Apple Pay merchant identifier"
+          labelPlacement="stacked"
+          [value]="form().merchantIdentifier"
+          (ionInput)="setText('merchantIdentifier', $event.detail.value)"
+        ></ion-input>
+      </ion-item>
+    }
+  </ion-list>
+
+  <ion-list lines="full">
+    <ion-list-header><ion-label>Session token</ion-label></ion-list-header>
+    <ion-item lines="none">
+      <ion-segment
+        [value]="form().authMode"
+        (ionChange)="set('authMode', $any($event.detail.value))"
+      >
+        <ion-segment-button value="sessionToken"
+          ><ion-label>Session token</ion-label></ion-segment-button
+        >
+        <ion-segment-button value="secretKey"
+          ><ion-label>Secret key (test only)</ion-label></ion-segment-button
+        >
+      </ion-segment>
+    </ion-item>
+    @if (form().authMode === 'sessionToken') {
+      <ion-item>
+        <ion-textarea
+          label="Session token"
+          labelPlacement="stacked"
+          [autoGrow]="true"
+          placeholder="Paste a token your server created with Membership/GetSDKSessionToken"
+          [value]="form().sessionToken"
+          (ionInput)="setText('sessionToken', $event.detail.value)"
+        ></ion-textarea>
+      </ion-item>
+      <ion-note class="hint"
+        >Recommended for production: the merchant secret key stays on your server.</ion-note
+      >
+    } @else {
+      <ion-item>
+        <ion-input
+          label="Secret key (hex)"
+          labelPlacement="stacked"
+          type="password"
+          autocomplete="off"
+          [value]="form().secretKey"
+          (ionInput)="setText('secretKey', $event.detail.value)"
+        ></ion-input>
+      </ion-item>
+      <ion-note class="hint">
+        Test only: the app calls <code>getSessionToken()</code> with the secret key. Never ship a
+        secret key in a production app.
+      </ion-note>
+    }
+
+    <ion-list-header><ion-label>Plugin API</ion-label></ion-list-header>
+    <ion-item lines="none">
+      <ion-segment [value]="form().apiPath" (ionChange)="set('apiPath', $any($event.detail.value))">
+        <ion-segment-button value="startPayment"
+          ><ion-label>startPayment()</ion-label></ion-segment-button
+        >
+        <ion-segment-button value="initiate"><ion-label>initiate()</ion-label></ion-segment-button>
+      </ion-segment>
+    </ion-item>
+    <ion-note class="hint">
+      @if (form().apiPath === 'startPayment') {
+        <code>AmwalPaySDK.getInstance().startPayment(config)</code>: creates the token when needed
+        and opens the checkout.
+      } @else {
+        <code>getSessionToken()</code> (secret key mode) +
+        <code>AmwalPay.initiate(options)</code> with <code>onCustomerId</code> /
+        <code>onResponse</code> listeners.
+      }
+    </ion-note>
+  </ion-list>
+
+  @if (formErrors().length > 0) {
+    <ion-text color="danger">
+      <ul class="errors" data-testid="form-errors">
+        @for (error of formErrors(); track error) {
+          <li>{{ error }}</li>
+        }
+      </ul>
+    </ion-text>
+  }
+
+  <div class="ion-padding">
+    <ion-button
+      expand="block"
+      size="large"
+      [disabled]="running()"
+      (click)="pay()"
+      data-testid="pay-button"
+    >
+      @if (running()) {
+        <ion-spinner name="crescent" slot="start"></ion-spinner>
+        Payment open…
+      } @else {
+        Start payment
+      }
+    </ion-button>
+  </div>
+
+  @if (outcome(); as result) {
+    <ion-card data-testid="result-card">
+      <ion-card-header>
+        <ion-card-subtitle
+          >{{ result.path }}() · {{ result.at | date: 'HH:mm:ss' }}</ion-card-subtitle
+        >
+        <ion-card-title>
+          @switch (result.status) {
+            @case ('success') {
+              <ion-chip color="success"
+                ><ion-icon name="checkmark-circle"></ion-icon
+                ><ion-label>Success</ion-label></ion-chip
+              >
+            }
+            @case ('failed') {
+              <ion-chip color="danger"
+                ><ion-icon name="close-circle"></ion-icon><ion-label>Failed</ion-label></ion-chip
+              >
+            }
+            @case ('cancelled') {
+              <ion-chip color="medium"
+                ><ion-icon name="close-circle"></ion-icon><ion-label>Cancelled</ion-label></ion-chip
+              >
+            }
+            @case ('error') {
+              <ion-chip color="danger"
+                ><ion-icon name="alert-circle"></ion-icon><ion-label>Error</ion-label></ion-chip
+              >
+            }
+            @default {
+              <ion-chip color="warning"
+                ><ion-icon name="help-circle"></ion-icon><ion-label>Unknown</ion-label></ion-chip
+              >
+            }
+          }
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @if (result.error) {
+          <p class="error-line">
+            <strong>{{ result.error.code }}</strong>: {{ result.error.message }}
+          </p>
+        }
+        <p>
+          Customer ID: <code>{{ customerIds.customerId() || '—' }}</code>
+        </p>
+        @if (resultJson()) {
+          <pre class="json">{{ resultJson() }}</pre>
+        }
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <ion-list lines="full">
+    <ion-list-header>
+      <ion-label>Event log</ion-label>
+      <ion-buttons>
+        <ion-button size="small" (click)="clearLogs()">Clear</ion-button>
+      </ion-buttons>
+    </ion-list-header>
+    @for (entry of logs(); track $index) {
+      <ion-item>
+        <ion-label class="ion-text-wrap">
+          <ion-note>{{ entry.at | date: 'HH:mm:ss.SSS' }} · {{ entry.type }}</ion-note>
+          <p class="log-message">{{ entry.message }}</p>
+        </ion-label>
+      </ion-item>
+    } @empty {
+      <ion-item><ion-label color="medium">No events yet</ion-label></ion-item>
+    }
+  </ion-list>
+</ion-content>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Amwal Pay Example</string>
+    <string name="title_activity_main">Amwal Pay Example</string>
+    <string name="package_name">com.amwalpay.capacitor.example</string>
+    <string name="custom_url_scheme">com.amwalpay.capacitor.example</string>
+</resources>

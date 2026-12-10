@@ -1,0 +1,55 @@
+.notice ion-card-content {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.hint {
+  display: block;
+  padding: 4px 16px 12px;
+  font-size: 0.85rem;
+}
+
+ion-segment {
+  width: 100%;
+}
+
+input[type='color'] {
+  width: 40px;
+  height: 32px;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.errors {
+  margin: 8px 16px 0;
+  padding-left: 20px;
+}
+
+.error-line {
+  color: var(--ion-color-danger);
+}
+
+.json {
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--ion-color-light);
+  color: var(--ion-color-light-contrast);
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.log-message {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
