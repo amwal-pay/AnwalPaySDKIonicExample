@@ -19,7 +19,11 @@ end
 
 target 'App' do
   capacitor_pods
-  # Add your Pods here
+  # CocoaPods Trunk became read-only on 2026-12-02, so resolve amwalsdk 1.1.118 directly from
+  # the Amwal GitHub release podspec.
+  amwal_subspec = ENV['AMWAL_SUBSPEC'] || 'Release'
+  pod "amwalsdk/#{amwal_subspec}",
+      :podspec => 'https://github.com/amwal-pay/AnwalPaySDKNativeiOSExample/releases/download/v1.1.118/amwalsdk.podspec'
 end
 
 post_install do |installer|

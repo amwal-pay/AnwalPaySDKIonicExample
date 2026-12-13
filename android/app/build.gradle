@@ -13,8 +13,8 @@ android {
     defaultConfig {
         applicationId "com.amwalpay.capacitor.example"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // Samsung Pay portal settings (optional): pass via Gradle properties
         // (-PSPAY_SERVICE_ID=..., -PSPAY_DEBUG_MODE=Y, -PSPAY_DEBUG_API_KEY=...).

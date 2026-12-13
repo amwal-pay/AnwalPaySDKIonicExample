@@ -66,7 +66,8 @@ CocoaPods runs:
 | Device, TestFlight, App Store | `Release` (default) | `npx cap sync ios` |
 
 `npx cap sync` runs `pod install`, so set `AMWAL_SUBSPEC=Debug` on every sync you run for the
-simulator.
+simulator. Because CocoaPods Trunk became read-only on 2026-12-02, `ios/App/Podfile` resolves
+`amwalsdk` `1.1.118` directly from its GitHub release podspec.
 
 ```bash
 AMWAL_SUBSPEC=Debug npx cap sync ios
