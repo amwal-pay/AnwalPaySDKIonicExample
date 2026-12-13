@@ -44,6 +44,8 @@ export interface PaymentFormValue {
   secondaryColor: string;
   /** Apple Pay merchant ID (iOS only). Must be in App.entitlements. */
   merchantIdentifier: string;
+  /** Optional Google Pay merchant ID (Android PROD only; blank uses Amwal default). */
+  googlePayMerchantId: string;
   authMode: AuthMode;
   sessionToken: string;
   secretKey: string;
@@ -102,7 +104,7 @@ export function createDefaultForm(credentials: TestCredentials = {}): PaymentFor
     environment: (credentials.environment as Environment | undefined) ?? Environment.UAT,
     merchantId: credentials.merchantId ?? '120288',
     terminalId: credentials.terminalId ?? '570480',
-    amount: '1',
+    amount: '1.000',
     currency: Currency.OMR,
     transactionType: TransactionType.CARD_WALLET,
     locale: 'en',
@@ -113,6 +115,7 @@ export function createDefaultForm(credentials: TestCredentials = {}): PaymentFor
     primaryColor: '#1E88E5',
     secondaryColor: '#FFC107',
     merchantIdentifier: DEFAULT_APPLE_PAY_MERCHANT_ID,
+    googlePayMerchantId: '',
     // A pasted server token is the production flow; fall back to the in-app
     // secret key only when the local credentials provide one and no token.
     authMode: secretKey && !sessionToken ? 'secretKey' : 'sessionToken',
@@ -158,6 +161,9 @@ export function buildAdditionValues(
   if (form.secondaryColor.trim()) values.secondaryColor = form.secondaryColor.trim();
   if (platform === 'ios' && form.merchantIdentifier.trim()) {
     values.merchantIdentifier = form.merchantIdentifier.trim();
+  }
+  if (platform === 'android' && form.googlePayMerchantId.trim()) {
+    values['googlePayMerchantId'] = form.googlePayMerchantId.trim();
   }
   return values;
 }

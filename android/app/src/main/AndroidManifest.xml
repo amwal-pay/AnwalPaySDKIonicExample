@@ -15,6 +15,7 @@
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
             android:exported="true">
 
             <intent-filter>
@@ -34,12 +35,18 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
-        <!-- Samsung Pay (TransactionType.SAMSUNG_PAY): uncomment and set the service ID
-             Samsung issued for your merchant.
+        <!-- Samsung Pay (TransactionType.SAMSUNG_PAY): configured via Gradle properties
+             (-PSPAY_SERVICE_ID=..., and for Test-stage debug builds -PSPAY_DEBUG_MODE=Y
+             -PSPAY_DEBUG_API_KEY=...) once the package is registered in Samsung Pay Portal. -->
         <meta-data
             android:name="spay_service_id"
-            android:value="YOUR_SAMSUNG_PAY_SERVICE_ID" />
-        -->
+            android:value="${spay_service_id}" />
+        <meta-data
+            android:name="debug_mode"
+            android:value="${spay_debug_mode}" />
+        <meta-data
+            android:name="spay_debug_api_key"
+            android:value="${spay_debug_api_key}" />
     </application>
 
     <!-- Permissions -->

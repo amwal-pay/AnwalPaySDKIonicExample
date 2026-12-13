@@ -77,7 +77,7 @@ describe('PaymentPage', () => {
       environment: 'UAT',
       merchantId: '120288',
       terminalId: '570480',
-      amount: '1',
+      amount: '1.000',
       sessionToken: 'server-token',
       customerId: null,
     });
