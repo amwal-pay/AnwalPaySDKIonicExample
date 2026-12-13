@@ -119,6 +119,7 @@ export class PaymentPage {
   readonly platform = this.amwalPay.platform();
   readonly isNative = this.amwalPay.isNativePlatform();
   readonly isIos = this.platform === 'ios';
+  readonly isAndroid = this.platform === 'android';
 
   readonly environmentOptions = ENVIRONMENT_OPTIONS;
   readonly currencyOptions = CURRENCY_OPTIONS;

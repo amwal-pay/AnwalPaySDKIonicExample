@@ -29,7 +29,7 @@ describe('createDefaultForm', () => {
       environment: Environment.UAT,
       merchantId: '120288',
       terminalId: '570480',
-      amount: '1',
+      amount: '1.000',
       currency: 'OMR',
       transactionType: TransactionType.CARD_WALLET,
       locale: 'en',
@@ -38,6 +38,7 @@ describe('createDefaultForm', () => {
       useBottomSheetDesign: false,
       ignoreReceipt: false,
       merchantIdentifier: DEFAULT_APPLE_PAY_MERCHANT_ID,
+      googlePayMerchantId: '',
     });
     expect(value.secretKey).toBe('');
     expect(value.sessionToken).toBe('');
@@ -152,6 +153,13 @@ describe('buildAdditionValues', () => {
     const custom = form({ merchantIdentifier: 'merchant.example.test' });
     expect(buildAdditionValues(custom, 'ios')['merchantIdentifier']).toBe('merchant.example.test');
     expect(buildAdditionValues(custom, 'android')['merchantIdentifier']).toBeUndefined();
+  });
+
+  it('sends the Google Pay merchant ID on Android only when non-blank', () => {
+    const custom = form({ googlePayMerchantId: ' BCR2DN0000EXAMPLE ' });
+    expect(buildAdditionValues(custom, 'android')['googlePayMerchantId']).toBe('BCR2DN0000EXAMPLE');
+    expect(buildAdditionValues(custom, 'ios')['googlePayMerchantId']).toBeUndefined();
+    expect(buildAdditionValues(form(), 'android')['googlePayMerchantId']).toBeUndefined();
   });
 });
 

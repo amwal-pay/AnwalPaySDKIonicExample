@@ -29,7 +29,7 @@
     "@capacitor/core": "^9.1.1",
     "@capacitor/ios": "^9.1.1",
     "@ionic/angular": "^9.0.15",
-    "capacitor-amwal-pay": "^0.1.0",
+    "capacitor-amwal-pay": "^0.1.1",
     "ionicons": "^8.1.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
