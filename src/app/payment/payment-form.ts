@@ -70,7 +70,7 @@ export const LOCALE_OPTIONS: SelectOption<Locale>[] = [
   { value: 'ar', label: 'العربية (Arabic)' },
 ];
 
-export const DEFAULT_APPLE_PAY_MERCHANT_ID = 'merchant.applepay.amwalpay';
+export const DEFAULT_APPLE_PAY_MERCHANT_ID = 'merchant.shahd.test';
 
 /**
  * Transaction types for the platform the app runs on. Like the React Native
