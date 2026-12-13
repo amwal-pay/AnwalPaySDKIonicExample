@@ -150,6 +150,7 @@ describe('buildAdditionValues', () => {
   });
 
   it('sends the Apple Pay merchant identifier on iOS only', () => {
+    expect(buildAdditionValues(form(), 'ios')['merchantIdentifier']).toBe('merchant.shahd.test');
     const custom = form({ merchantIdentifier: 'merchant.example.test' });
     expect(buildAdditionValues(custom, 'ios')['merchantIdentifier']).toBe('merchant.example.test');
     expect(buildAdditionValues(custom, 'android')['merchantIdentifier']).toBeUndefined();

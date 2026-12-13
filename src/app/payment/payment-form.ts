@@ -70,7 +70,14 @@ export const LOCALE_OPTIONS: SelectOption<Locale>[] = [
   { value: 'ar', label: 'العربية (Arabic)' },
 ];
 
-export const DEFAULT_APPLE_PAY_MERCHANT_ID = 'merchant.applepay.amwalpay';
+/**
+ * Apple Pay merchant ID the example sends on iOS (`additionValues.merchantIdentifier`). Same as
+ * the native iOS, Flutter and React Native SDK examples: `merchant.shahd.test` is the merchant ID
+ * set up with an Apple Pay Payment Processing certificate for the SIT/UAT backends. The SDK's
+ * built-in default, `merchant.applepay.amwalpay`, is the production identifier. Both are listed in
+ * ios/App/App/App.entitlements.
+ */
+export const DEFAULT_APPLE_PAY_MERCHANT_ID = 'merchant.shahd.test';
 
 /**
  * Transaction types for the platform the app runs on. Like the React Native
