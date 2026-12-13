@@ -78,7 +78,7 @@ To run on a device, select your own team under Signing & Capabilities in Xcode, 
 bundle identifier (`com.amwalpay.capacitor.example`) if your team cannot use it.
 
 **Apple Pay**: `ios/App/App/App.entitlements` enables In-App Payments with
-`merchant.applepay.amwalpay`. To pay with Apple Pay, register your own merchant identifier in the
+`merchant.shahd.test`. To pay with Apple Pay, register your own merchant identifier in the
 Apple Developer portal, set it up with Amwal Pay, and put it in the entitlements file and in the
 app's "Apple Pay merchant identifier" field.
 
